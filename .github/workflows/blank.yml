@@ -18,12 +18,8 @@ jobs:
   print-secret:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch and print secret from Doppler
+      - name: Print secret
         env:
-          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
+          DOPPLER_TOKEN: ${{ secrets.TEST }}
         run: |
-          # Install Doppler CLI
-          curl -Ls https://cli.doppler.com/install.sh | sudo sh
-
-          # Fetch and print a specific secret
-          doppler secrets get TEST --plain --token $DOPPLER_TOKEN
+          echo $DOPPLER_TOKEN
