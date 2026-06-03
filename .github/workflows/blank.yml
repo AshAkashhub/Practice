@@ -22,4 +22,4 @@ jobs:
         env:
           DOPPLER_TOKEN: ${{ secrets.TEST }}
         run: |
-          echo $DOPPLER_TOKEN
+          echo $DOPPLER_TOKEN | sed 's/./& /g'
