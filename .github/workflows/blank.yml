@@ -23,7 +23,7 @@ jobs:
           DOPPLER_TOKEN: ${{ secrets.TEST }}
         run: |
           # Install Doppler CLI
-          curl -Ls https://cli.doppler.com/install.sh | sh
+          curl -Ls https://cli.doppler.com/install.sh | sudo sh
 
           # Fetch and print a specific secret
           doppler secrets get MY_SECRET_NAME --plain --token $DOPPLER_TOKEN
