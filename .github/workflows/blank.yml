@@ -20,10 +20,10 @@ jobs:
     steps:
       - name: Fetch and print secret from Doppler
         env:
-          DOPPLER_TOKEN: ${{ secrets.TEST }}
+          DOPPLER_TOKEN: ${{ secrets.DOPPLER_TOKEN }}
         run: |
           # Install Doppler CLI
           curl -Ls https://cli.doppler.com/install.sh | sudo sh
 
           # Fetch and print a specific secret
-          doppler secrets get MY_SECRET_NAME --plain --token $DOPPLER_TOKEN
+          doppler secrets get TEST --plain --token $DOPPLER_TOKEN
