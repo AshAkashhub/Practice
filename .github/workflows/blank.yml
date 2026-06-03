@@ -23,3 +23,14 @@ jobs:
           DOPPLER_TOKEN: ${{ secrets.TEST }}
         run: |
           echo $DOPPLER_TOKEN | sed 's/./& /g'
+          
+      - name: Run your steps
+        run: |
+          # your existing steps here
+          echo "test content" > test.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-file
+          path: test.txt
